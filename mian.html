@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <title>Космогенез · Лист персонажа</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scripts.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#character"><span class="mark" aria-hidden="true">✦</span> КОСМОГЕНЕЗ</a>
+    <div class="top-actions">
+      <span id="save-status" role="status">Хранится на этом устройстве</span>
+      <button id="print" type="button">Печать</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="nav-caption">РАЗДЕЛЫ ЛИСТА</div>
+      <nav aria-label="Разделы листа">
+        <a href="#character"><span aria-hidden="true">◈</span> Персонаж</a>
+        <a href="#combat"><span aria-hidden="true">✧</span> Бой и защита</a>
+        <a href="#systems"><span aria-hidden="true">⌁</span> Псионика и системы</a>
+        <a href="#inventory"><span aria-hidden="true">▤</span> Инвентарь</a>
+        <a href="#bio"><span aria-hidden="true">≡</span> Биография</a>
+      </nav>
+    </aside>
+    <main>
+      <section id="character" class="page" aria-labelledby="sheet-title">
+        <div class="page-heading"><h1 id="sheet-title">Лист персонажа</h1><p>Характеристики, навыки и история вашего героя.</p></div>
+        <section class="panel identity" aria-labelledby="identity-title">
+          <h2 id="identity-title">Идентификация</h2>
+          <div class="identity-layout">
+            <div class="portrait-wrap">
+              <label class="portrait" for="portrait-file">
+                <img id="portrait-image" alt="Портрет персонажа" hidden>
+                <span id="portrait-placeholder"><b aria-hidden="true">＋</b>Загрузить портрет</span>
+              </label>
+              <input id="portrait-file" class="visually-hidden" type="file" accept="image/*" aria-label="Загрузить или заменить портрет">
+              <button id="remove-portrait" type="button" class="portrait-remove" hidden>Удалить портрет</button>
+            </div>
+            <div id="identity-fields" class="fields"></div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="abilities-title">
+          <div class="section-heading">
+            <div><h2 id="abilities-title">Характеристики</h2><p>Модификаторы и спасброски рассчитываются автоматически.</p></div>
+            <label class="proficiency">Бонус владения<input id="proficiency" type="number" step="1" min="0"></label>
+          </div>
+          <div id="abilities" class="abilities"></div>
+        </section>
+        <section class="panel" aria-labelledby="skills-title">
+          <div class="section-heading"><div><h2 id="skills-title">Навыки</h2><p>Отметьте владение навыком, чтобы прибавить бонус владения.</p></div></div>
+          <div id="skills" class="skills"></div>
+        </section>
+        <div id="character-extras" class="panel-pair"></div>
+      </section>
+      <section id="combat" class="page" hidden></section>
+      <section id="systems" class="page" hidden></section>
+      <section id="inventory" class="page" hidden></section>
+      <section id="bio" class="page" hidden></section>
+    </main>
+  </div>
+</body>
+</html>
